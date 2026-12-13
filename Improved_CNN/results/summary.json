@@ -1,0 +1,30 @@
+{
+  "checkpoint": {
+    "variant": "augmented",
+    "epoch": 21,
+    "val_accuracy": 0.7708333333333334,
+    "val_loss": 0.8856204748153687,
+    "epochs_run": 29,
+    "training_seconds": 88.74538809999649,
+    "sha256": "3b81d54e9adf96bf65ec1b958d88d1af4062c8bf7b4c8331041a6dd02cd496b3",
+    "parameters": 192946
+  },
+  "metrics": {
+    "Training accuracy": 0.9806469840372934,
+    "Validation accuracy": 0.7708333333333334,
+    "Test accuracy": 0.7718040621266428,
+    "Test macro precision": 0.806029107105482,
+    "Test macro recall": 0.7896964706332663,
+    "Test macro F1": 0.7910991764400204
+  },
+  "inference_seconds": {
+    "train": 1.063658699989901,
+    "validation": 0.1253593000001274,
+    "test": 0.1592707999952836
+  },
+  "extraction_seconds": {
+    "train": 39.94863440000336,
+    "validation": 3.8716901000007056,
+    "test": 4.251547200008645
+  }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UrbanSound · Sound classifier</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap navbar">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="10" fill="#08796d"/><path d="M7 16v5m5-10v14m6-19v24m6-19v14m5-9v5" stroke="white" stroke-width="2.6" stroke-linecap="round"/></svg>UrbanSound<span>8K</span></div>
+  <nav><button id="lab" class="active">Classifier</button><button id="results">Test results</button></nav>
+  <div id="status" role="status">Connecting</div>
+</div></header>
+<main class="wrap">
+<section id="work">
+  <div class="heading"><div><h1>Sound classifier</h1><p>Compare three models on a test clip or your own recording.</p></div>
+    <button class="primary" id="upload"><span data-icon="upload"></span>Upload WAV</button>
+    <input type="file" id="file" accept=".wav,audio/wav,audio/x-wav" hidden>
+  </div>
+  <div class="toolbar card">
+    <strong><span data-icon="library"></span>Test samples</strong>
+    <select id="category" aria-label="Sound class"></select>
+    <select id="sample" aria-label="Test clip"></select>
+    <div class="controls"><button id="prev" title="Previous sample" aria-label="Previous sample" data-icon="back"></button><button id="next" title="Next sample" aria-label="Next sample" data-icon="next"></button></div>
+    <button id="shuffle" title="Random sample from all classes"><span data-icon="shuffle"></span>Random</button>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div id="loading">Loading audio and models…</div>
+  <div class="grid" id="grid" hidden>
+    <section class="signal">
+      <div class="row"><div id="origin"></div><div id="truth"></div></div>
+      <h2 id="filename"></h2><p id="details"></p>
+      <div class="row waveheader"><h3>Waveform</h3><div class="tabs dark"><button id="snippet" class="active">Model input</button><button id="full">Full clip</button></div></div>
+      <div id="scrub" role="slider" aria-label="Audio timeline" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas id="wave"></canvas><div id="cursor"></div></div>
+      <div class="player">
+        <button id="play" aria-label="Play" data-icon="play"></button>
+        <output id="time"></output>
+        <button id="loop" title="Loop audio" aria-label="Loop audio" aria-pressed="false" data-icon="loop"></button>
+        <button id="mute" aria-label="Mute" data-icon="volume"></button>
+        <input type="range" id="volume" min="0" max="1" step=".01" value=".75" aria-label="Playback volume">
+        <audio id="audio" preload="auto"></audio>
+      </div>
+      <div class="row specHeader"><h3>Log-Mel spectrogram</h3><small>64 Mel bands</small></div>
+      <div class="spec"><div class="axis"><span>64</span><span>32</span><span>1</span></div><canvas id="mel" aria-label="Log-Mel power of the one-second classifier input"></canvas></div>
+      <div class="ticks"><span>0 s</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1 s</span></div>
+      <div class="row scale"><small>Relative power</small><small>−80 dB</small><i></i><small>0 dB</small></div>
+      <p id="inputNote"></p>
+    </section>
+    <div class="column">
+      <section class="card predictions">
+        <div class="row"><h2>Model predictions</h2><span id="matches"></span></div>
+        <table><thead><tr><th>Model</th><th>Prediction</th><th>Time</th></tr></thead><tbody id="rows"></tbody></table>
+        <small>Time per clip on CPU, including feature extraction.</small>
+      </section>
+      <section class="card distribution">
+        <div class="row"><h2>Class probabilities</h2><select id="network" aria-label="Probability model"><option value="2">Improved CNN</option><option value="1">Original CNN</option></select></div>
+        <div id="bars"></div>
+        <small>Softmax scores for the selected CNN. The SVM outputs a class only.</small>
+      </section>
+    </div>
+  </div>
+</section>
+<section id="benchmark" hidden>
+  <div class="heading"><div><h1>Test results</h1><p>UrbanSound8K · Fold 10 · 837 held-out clips</p></div><button id="return">Back to classifier</button></div>
+  <div class="card summary"><h2>Performance by model</h2><div class="overflow"><table><thead><tr><th>Metric</th><th>MFCC + SVM</th><th>Original CNN</th><th>Improved CNN</th></tr></thead><tbody id="scores"></tbody></table></div>
+  <p>All three models use the same mono input at 22,050 Hz. Folds 1–8 contain 7,079 training clips. Fold 9 contains 816 validation clips for model selection. Macro scores give each class equal weight.</p></div>
+</section>
+<footer>UrbanSound8K &nbsp; / &nbsp; 10 sound classes <span>Local processing only · WAV up to 32 MB and 60 s</span></footer>
+</main>
+<div id="drop" hidden>Drop a WAV file to classify</div>
+</body></html>

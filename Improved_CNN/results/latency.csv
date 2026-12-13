@@ -1,0 +1,4 @@
+model,count,median_ms,p95_ms
+Original CNN,816,1.82245,2.27745
+MFCC + SVM,816,1.2836500000000002,1.7554
+Improved CNN,816,1.41615,1.92965

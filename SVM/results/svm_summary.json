@@ -1,0 +1,28 @@
+{
+  "selected": {
+    "C": 10,
+    "gamma": 0.005,
+    "validation_accuracy": 0.6629901960784313,
+    "validation_macro_f1": 0.67074251586462,
+    "fit_seconds": 0.7242239999904996
+  },
+  "search_seconds": 39.42038270000194,
+  "feature_seconds": {
+    "train": 118.55757439999434,
+    "validation": 8.650376999998116,
+    "test": 4.174687199993059
+  },
+  "train_accuracy": 0.9410933747704479,
+  "validation_accuracy": 0.6629901960784313,
+  "test_accuracy": 0.6463560334528077,
+  "metrics": {
+    "Training accuracy": 0.9410933747704479,
+    "Validation accuracy": 0.6629901960784313,
+    "Test accuracy": 0.6463560334528077,
+    "Test macro precision": 0.6705990017635524,
+    "Test macro recall": 0.672720630321874,
+    "Test macro F1": 0.6693512072633432
+  },
+  "training_time_seconds": 0.7242239999904996,
+  "total_extraction_seconds": 131.3826385999855
+}
